@@ -28,6 +28,9 @@ The server address is `https://mcp.bckstage.dev/mcp` (Streamable HTTP, OAuth sig
 | Cursor | add `{"mcpServers": {"bckstage": {"url": "https://mcp.bckstage.dev/mcp"}}}` to `~/.cursor/mcp.json` |
 | Any MCP client | give it the address; it opens a browser window to sign in |
 
+**Claude Code plugin:** `/plugin install bckstage --marketplace rahulthakkar00/bckstage-examples` adds the
+connection and a `/bckstage:backtest` skill. What it does is in [plugins/bckstage](plugins/bckstage).
+
 Sign-up is free and comes with 5,000 credits. Data is bought per instrument per day with credits;
 your agent quotes the price first and buys only after you agree. Details:
 [bckstage.dev/pricing](https://bckstage.dev/pricing).

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "bckstage": { "type": "http", "url": "https://mcp.bckstage.dev/mcp" }
+  }
+}

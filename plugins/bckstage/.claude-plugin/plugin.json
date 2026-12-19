@@ -1,0 +1,24 @@
+{
+  "name": "bckstage",
+  "displayName": "bckstage: backtest Indian F&O",
+  "version": "0.1.0",
+  "description": "Backtest NSE, BSE and MCX futures and options strategies from Claude Code, with recorded bid and ask prices and Indian charges.",
+  "author": {
+    "name": "Artham",
+    "url": "https://bckstage.dev"
+  },
+  "homepage": "https://bckstage.dev",
+  "repository": "https://github.com/rahulthakkar00/bckstage-examples",
+  "license": "MIT",
+  "keywords": [
+    "backtesting",
+    "nifty",
+    "options",
+    "futures",
+    "nse",
+    "mcx",
+    "trading",
+    "india"
+  ],
+  "privacyPolicyUrl": "https://bckstage.dev/privacy"
+}

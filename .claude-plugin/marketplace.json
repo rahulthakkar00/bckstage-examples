@@ -1,0 +1,15 @@
+{
+  "name": "bckstage",
+  "description": "Backtesting on Indian futures and options data",
+  "owner": {
+    "name": "Artham",
+    "url": "https://bckstage.dev"
+  },
+  "plugins": [
+    {
+      "name": "bckstage",
+      "source": "./plugins/bckstage",
+      "description": "Backtest NSE, BSE and MCX futures and options strategies from Claude Code, with recorded bid and ask prices and Indian charges."
+    }
+  ]
+}
