@@ -4,7 +4,8 @@
 used from AI agents (Claude, ChatGPT, Cursor, Claude Code) over MCP. You describe a strategy, the
 agent writes Python, and it runs in a private sandbox next to the market data:
 
-- **NSE F&O** tick data and 1-minute bars from February 2020, every day, no gaps
+- **NSE F&O** tick data and 1-minute bars from February 2020, updated every night (no NSE trading day
+  missing up to 18 December 2026)
 - **BSE F&O** (Sensex, Bankex) from June 2025 to May 2026
 - **MCX** commodity futures and options from June 2025
 - **Index and stock spot** 1-minute prices for the F&O underlyings
