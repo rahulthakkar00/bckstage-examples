@@ -33,8 +33,22 @@ for u in U:
           [f"{n} {w[:3]}" for n, w in zip(e.near, e.weekday) if "2024-10-01" <= n <= "2024-12-31"])
     print(u, "usual expiry weekday by year:", e.assign(year=e.near.str[:4]).groupby("year").weekday.agg(lambda s: s.value_counts().index[0]).to_dict())
     print(u, "expiries since 2025:", [f"{n} {w[:3]}" for n, w in zip(e.near, e.weekday) if n >= "2025-01-01"])
+# Expiry weekdays, weekly and monthly expiries separately. An expiry is "monthly" if it is the last of its calendar month.
+# A run is a stretch of expiries on one weekday; a run of one is usually a holiday moving that expiry a day earlier.
+allex = a[["u", "near"]].drop_duplicates().sort_values(["u", "near"]).copy()
+allex["ts"] = pd.to_datetime(allex.near)
+allex["monthly"] = allex.ts.dt.month != (allex.ts + pd.Timedelta(days=7)).dt.month
+allex["weekday"] = allex.ts.dt.day_name()
+for u in U:
+    for kind, part in [("weekly", allex[(allex.u == u) & ~allex.monthly]), ("monthly", allex[(allex.u == u) & allex.monthly])]:
+        part = part.reset_index(drop=True)
+        run = (part.weekday != part.weekday.shift()).cumsum()
+        runs = part.groupby(run).agg(weekday=("weekday", "first"), first=("near", "first"), last=("near", "last"), n=("near", "size"))
+        print(f"\n{u} {kind} expiries: runs of 2 or more on one weekday (first, last, count):")
+        print("  " + "; ".join(f"{r.weekday} {r.first} to {r.last} ({r.n})" for r in runs.itertuples() if r.n >= 2))
+        print("  single exceptions:", ", ".join(f"{r.first} {r.weekday[:3]}" for r in runs.itertuples() if r.n == 1))
 b = a[a.day >= "2024-11-21"]
-print("\nfrom 21 Nov 2024: share of days on which this month's, next month's and the month after's expiry had trades")
+print("\nsnapshot", data.snapshot().id if hasattr(data.snapshot(), "id") else "", "| from 21 Nov 2024: share of days on which this month's, next month's and the month after's expiry had trades")
 print(b.groupby("u").agg(days=("day", "size"), this=("n_monthly", lambda s: round((s >= 1).mean(), 3)),
                          next=("n_monthly", lambda s: round((s >= 2).mean(), 3)), after=("n_monthly", lambda s: round((s >= 3).mean(), 3))).to_string())
 m = a[a.u == "MIDCPNIFTY"].groupby(a.day.str[:7]).size()
