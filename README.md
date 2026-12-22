@@ -1,7 +1,7 @@
 # bckstage examples: backtest Indian F&O from your AI agent
 
 [bckstage](https://bckstage.dev) is a hosted backtesting service for Indian futures and options,
-used from AI agents (Claude, ChatGPT, Cursor, Claude Code) over MCP. You describe a strategy, the
+used from AI agents (Claude, Codex, Cursor) over MCP. You describe a strategy, the
 agent writes Python, and it runs in a private sandbox next to the market data:
 
 - **NSE F&O** tick data and 1-minute bars from February 2020, updated every night (no NSE trading day
